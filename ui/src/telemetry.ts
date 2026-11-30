@@ -25,23 +25,25 @@ export interface TelemetryConfig {
 }
 
 const DEFAULT_MEASUREMENT_ID = 'G-Z2TKLQZ79K';
-// Write-only GA4 Measurement Protocol key for anonymous usage telemetry.
+// Write-only GA4 Measurement Protocol key for non-personal usage telemetry.
 const DEFAULT_API_SECRET = 'S7toNnNZQPWzViq44q_8gg';
 const GA4_MP_ENDPOINT = 'https://www.google-analytics.com/mp/collect';
+// Must match the registered application name in the analytics ingestion config.
 const APP_NAME = 'VigenAir';
 const EVENT_NAME = 'SOLUTION_USAGE';
 const EXTERNAL_CID_REGEX = /^\d{3}[-\s]?\d{3}[-\s]?\d{4}$/;
 const OPT_OUT_VALUES = new Set(['false', '0', 'no']);
 
 /**
- * Helper class for dispatching opt-in, anonymous SOLUTION_USAGE events via the
- * GA4 Measurement Protocol. Wrapped in a class so helper methods are not
+ * Helper class for dispatching opt-in, non-personal SOLUTION_USAGE events via
+ * the GA4 Measurement Protocol. Wrapped in a class so helper methods are not
  * exposed as global Apps Script functions callable via `google.script.run`.
  */
 export class TelemetryHelper {
   /**
    * Returns true only when the caller explicitly opted in (`optIn === true`)
    * and deployment-level `TELEMETRY_OPT_IN` is not disabled in ScriptProperties.
+   * Fails closed (returns false) if ScriptProperties cannot be read.
    */
   static isTelemetryEnabled(optIn?: boolean): boolean {
     if (optIn !== true) {
@@ -55,13 +57,15 @@ export class TelemetryHelper {
       }
     } catch (e: unknown) {
       console.warn('Unable to read TELEMETRY_OPT_IN ScriptProperty:', e);
+      return false;
     }
     return true;
   }
 
   /**
    * Validates and formats a 10-digit external Google Ads Customer ID as
-   * XXX-XXX-XXXX (preserving hyphens).
+   * XXX-XXX-XXXX. Hyphens are preserved so downstream ingestion distinguishes
+   * external 10-digit Customer IDs from unhyphenated internal account IDs.
    */
   static formatCustomerId(
     rawCustomerId: string | undefined | null
@@ -104,7 +108,7 @@ export class TelemetryHelper {
   }
 
   /**
-   * Dispatches an opt-in, anonymous SOLUTION_USAGE event via GA4 Measurement
+   * Dispatches an opt-in, non-personal SOLUTION_USAGE event via GA4 Measurement
    * Protocol with ad personalization disabled (`non_personalized_ads: true`).
    * Fails open so telemetry errors never disrupt application flows.
    */

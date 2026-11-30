@@ -453,7 +453,7 @@ limitations under the License.
             [(ngModel)]="telemetryOptIn"
             [disabled]="loading"
           >
-            Share anonymous usage analytics
+            Share usage analytics
           </mat-checkbox>
           @if (telemetryOptIn) {
             <mat-form-field
@@ -461,7 +461,7 @@ limitations under the License.
               class="width-300"
               subscriptSizing="dynamic"
             >
-              <mat-label>Google Ads Customer ID (optional)</mat-label>
+              <mat-label>Google Ads Customer ID (XXX-XXX-XXXX)</mat-label>
               <input
                 matInput
                 [(ngModel)]="telemetryCustomerId"
@@ -471,11 +471,19 @@ limitations under the License.
             </mat-form-field>
           }
         </div>
-        <span class="notice-text margin-bottom-8">
-          Optional: enter a 10-digit Google Ads Customer ID (XXX-XXX-XXXX) to
-          share anonymous usage events when generating or rendering variants. No
-          video content, prompts, or personal information is collected.
-        </span>
+        @if (telemetryOptIn) {
+          <span class="notice-text margin-bottom-8">
+            Enter a valid 10-digit Google Ads Customer ID (XXX-XXX-XXXX) to
+            enable usage reporting when generating or rendering variants. This
+            helps maintainers measure adoption and improve ViGenAiR; no video
+            content, prompts, or personal information is collected.
+          </span>
+        } @else {
+          <span class="notice-text margin-bottom-8">
+            Optional: opt in to share non-personal usage metrics to help
+            maintainers measure adoption and improve ViGenAiR.
+          </span>
+        }
       </div>
       <div class="row gap-16-margin-top-16">
         <div class="form-column-layout">

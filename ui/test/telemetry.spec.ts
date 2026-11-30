@@ -73,6 +73,19 @@ describe('TelemetryHelper', () => {
       getPropertyMock.mockReturnValue('true');
       expect(TelemetryHelper.isTelemetryEnabled(true)).toBe(true);
     });
+
+    it('returns false (fails closed) when reading ScriptProperties throws', () => {
+      const warnSpy = jest.spyOn(console, 'warn').mockImplementation();
+      const propsError = new Error('ScriptProperties unavailable');
+      getPropertyMock.mockImplementation(() => {
+        throw propsError;
+      });
+      expect(TelemetryHelper.isTelemetryEnabled(true)).toBe(false);
+      expect(warnSpy).toHaveBeenCalledWith(
+        'Unable to read TELEMETRY_OPT_IN ScriptProperty:',
+        propsError
+      );
+    });
   });
 
   describe('formatCustomerId', () => {

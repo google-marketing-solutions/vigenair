@@ -171,18 +171,19 @@ to use GenAI for visual content, after all.
 
 ### Privacy & Usage Telemetry
 
-ViGenAiR includes optional, fail-open anonymous usage telemetry powered by the
-Google Analytics 4 (GA4) Measurement Protocol to help the maintainers understand
-aggregate adoption of core workflows. Telemetry is **disabled by default** and
-only runs when explicitly opted in.
+ViGenAiR includes optional, fail-open, non-personal usage telemetry powered by
+the Google Analytics 4 (GA4) Measurement Protocol to help the maintainers
+understand aggregate adoption of core workflows and improve the solution.
+Telemetry is **disabled by default** and only runs when explicitly opted in with
+a valid Google Ads Customer ID.
 
-* **What is collected (only when you opt in and provide a Google Ads Customer ID):**
+* **What is collected (only when you opt in and enter a 10-digit Google Ads Customer ID):**
   * Workflow action (`variant_generated` or `variant_rendered`) and application name (`VigenAir`).
-  * A random event UUID and an anonymous temporary session key (with ad personalization disabled).
-  * The optional, user-provided 10-digit Google Ads Customer ID (`XXX-XXX-XXXX`).
+  * A random event UUID and a temporary session key (with ad personalization disabled).
+  * The user-provided 10-digit Google Ads Customer ID (`XXX-XXX-XXXX`).
 * **What is NOT collected:** No email addresses, names, credentials, video content, prompts, transcripts, or personal information are collected or transmitted.
 * **Consent & opt-out controls:**
-  * Usage telemetry is off by default; leave **Share anonymous usage analytics** unchecked in the Video editing panel to keep telemetry disabled.
+  * Usage telemetry is off by default; leave **Share usage analytics** unchecked in the Video editing panel to keep telemetry disabled.
   * To disable telemetry across an entire deployment regardless of UI selection, set the Apps Script property `TELEMETRY_OPT_IN` to `false` in **Project Settings -> Script Properties**.
 
 ## Why use Vigenair?
